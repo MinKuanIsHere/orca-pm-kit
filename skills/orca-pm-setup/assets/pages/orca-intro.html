@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>認識 Orca：一個專案，一位 PM</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#78716c"/></marker>
+<marker id="tip-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0369a1"/></marker>
+</defs>
+</svg>
+<div id="zh" lang="zh-Hant" data-title="認識 Orca：一個專案，一位 PM">
+<header class="top">
+<nav class="chapters" aria-label="章節"><ul><li><a href="orca-intro.html" aria-current="page">1 認識 Orca</a></li><li><a href="orca-usage.html">2 用法與 Prompt</a></li></ul></nav>
+<a class="switch" href="#en" lang="en" hreflang="en">English</a>
+<nav class="places" aria-label="本頁"><ul><li><a href="#why">為什麼</a></li><li><a href="#structure">架構</a></li><li><a href="#screen">畫面</a></li><li><a href="#blocked">卡住時</a></li><li><a href="#case">案例</a></li><li><a href="#limits">代價</a></li></ul></nav>
+</header>
+<div class="lead"><h1>一個專案，一位 PM</h1><p>你只跟 PM bot 溝通。它派工、管理 session，再把結果帶回來讓你決定。</p></div>
+<main>
+
+<section id="why">
+<h2>session 一多，你就成了轉接站</h2>
+<figure class="pair">
+<div>
+<h3>原本：自己記住每個 session</h3>
+<svg viewBox="0 0 360 330" role="img" aria-label="你在中間，直接連到三個專案的九個 session。有的不知道做完了沒，有的可能在等你，有的忘了當初為什麼開。">
+<path class="line" d="M180 150L96 43M180 150L96 85M180 150L96 127M180 150L264 43M180 150L264 85M180 150L264 127M180 150L61 266M180 150L180 266M180 150L299 266"/>
+<circle class="you" cx="180" cy="150" r="30"/><text class="inv m" x="180" y="156" style="font-size:18px">你</text>
+<text class="b" x="6" y="18">專案 A</text>
+<rect class="paper" x="6" y="28" width="90" height="32" rx="4"/><text class="m" x="51" y="49">feature</text>
+<rect class="hot" x="6" y="70" width="90" height="32" rx="4"/><text class="b m" x="51" y="91">做完了嗎？</text>
+<rect class="paper" x="6" y="112" width="90" height="32" rx="4"/><text class="m" x="51" y="133">問架構</text>
+<text class="b e" x="354" y="18">專案 B</text>
+<rect class="hot" x="264" y="28" width="90" height="32" rx="4"/><text class="b m" x="309" y="49">在等我？</text>
+<rect class="paper" x="264" y="70" width="90" height="32" rx="4"/><text class="m" x="309" y="91">feature</text>
+<rect class="paper" x="264" y="112" width="90" height="32" rx="4"/><text class="m" x="309" y="133">為何開的？</text>
+<rect class="paper" x="16" y="268" width="90" height="32" rx="4"/><text class="m" x="61" y="289">branch</text>
+<rect class="hot" x="135" y="268" width="90" height="32" rx="4"/><text class="b m" x="180" y="289">在等我？</text>
+<rect class="paper" x="254" y="268" width="90" height="32" rx="4"/><text class="m" x="299" y="289">feature</text>
+<text class="b m" x="180" y="323">專案 C</text>
+</svg>
+</div>
+<div>
+<h3>現在：每個專案找一位 PM</h3>
+<svg viewBox="0 0 360 330" role="img" aria-label="你只連到三位 PM，每個專案一位。worker 的 session 由各自的 PM 管理。">
+<path class="line strong" d="M180 40L58 118" marker-end="url(#tip-blue)"/><path class="line strong" d="M180 40V118" marker-end="url(#tip-blue)"/><path class="line strong" d="M180 40L302 118" marker-end="url(#tip-blue)"/>
+<circle class="you" cx="180" cy="34" r="30"/><text class="inv m" x="180" y="40" style="font-size:18px">你</text>
+<path class="line" d="M58 176V212" marker-end="url(#tip)"/><path class="line" d="M180 176V212" marker-end="url(#tip)"/><path class="line" d="M302 176V212" marker-end="url(#tip)"/>
+<rect class="bot" x="6" y="120" width="104" height="56" rx="6"/><text class="b m" x="58" y="143">PM</text><text class="m" x="58" y="164">專案 A</text>
+<rect class="bot" x="128" y="120" width="104" height="56" rx="6"/><text class="b m" x="180" y="143">PM</text><text class="m" x="180" y="164">專案 B</text>
+<rect class="bot" x="250" y="120" width="104" height="56" rx="6"/><text class="b m" x="302" y="143">PM</text><text class="m" x="302" y="164">專案 C</text>
+<rect class="paper" x="6" y="214" width="104" height="32" rx="4"/><text class="m" x="58" y="235">worker</text>
+<rect class="paper" x="6" y="254" width="104" height="32" rx="4"/><text class="m" x="58" y="275">worker</text>
+<rect class="paper" x="128" y="214" width="104" height="32" rx="4"/><text class="m" x="180" y="235">worker</text>
+<rect class="paper" x="250" y="214" width="104" height="32" rx="4"/><text class="m" x="302" y="235">worker</text>
+<text class="q m" x="180" y="315">worker 的 session 由 PM 管理</text>
+</svg>
+</div>
+</figure>
+</section>
+
+<section id="structure">
+<h2>Orca 負責連接，agent 負責動腦</h2>
+<p>Orca 本身不是 agent。思考和寫程式的，是你選用的 Claude Code 或 Codex。</p>
+<figure>
+<svg class="broad" viewBox="0 0 1080 590" role="img" aria-labelledby="arch-text">
+<circle class="you" cx="92" cy="246" r="46"/><text class="inv m" x="92" y="254" style="font-size:24px">你</text>
+<text class="b m" x="92" y="318">Product Owner</text>
+<rect class="orca" x="232" y="14" width="840" height="562" rx="12"/>
+<text class="h" x="256" y="50">Orca</text><text class="q" x="308" y="49">提供 bot、session、訊息傳遞和 worktree</text>
+<path class="line strong" d="M146 226H268" marker-end="url(#tip-blue)"/><text class="m halo" x="190" y="214">需求、決定</text>
+<path class="line strong" d="M270 266H148" marker-end="url(#tip-blue)"/><text class="m halo" x="190" y="290">結果、問題</text>
+<rect class="bot" x="272" y="76" width="280" height="330" rx="8"/>
+<text class="h" x="292" y="110">Bot</text><text x="332" y="109">長期的角色：專案 A 的 PM</text>
+<rect class="paper" x="292" y="128" width="240" height="60" rx="3"/><text class="b" x="308" y="153">角色和記憶</text><text class="q" x="308" y="175">SOUL.md、MEMORY.md</text>
+<path class="paper" d="M304 204H520a12 12 0 0 1 12 12V252a12 12 0 0 1 -12 12H336L318 280V264H304a12 12 0 0 1 -12 -12V216a12 12 0 0 1 12 -12z"/><text class="b" x="308" y="229">Session</text><text class="q" x="308" y="250">你和它的一段對話，可以有好幾段</text>
+<rect class="agent" x="292" y="302" width="240" height="68" rx="6"/><text class="b" x="308" y="326">Claude Code 或 Codex</text><text x="308" y="349">規劃、派工、檢查證據</text>
+<path class="line strong" d="M552 150H728" marker-end="url(#tip-blue)"/>
+<path class="paper" d="M576 112H684L702 130V188H576z"/><path class="line" d="M684 112V130H702" style="stroke-width:1.5"/><text class="h" x="590" y="142">Task</text><text x="590" y="163">一件工作：目標</text><text x="590" y="181">和要附的證據</text>
+<path class="line" d="M730 220H554" marker-end="url(#tip)"/><text class="m halo" x="640" y="241">回報、提問</text>
+<path class="line strong" d="M552 326H728" marker-end="url(#tip-blue)"/><path class="paper" d="M604 306H662L676 320V346H604z"/><text class="b m" x="638" y="332">Task</text>
+<path class="line" d="M730 376H554" marker-end="url(#tip)"/>
+<path class="paper" d="M732 86H868L880 100H1050V250H732z"/><text class="h" x="750" y="122">Worktree</text><text x="840" y="122">獨立目錄，自己的 branch</text>
+<rect class="agent" x="750" y="138" width="282" height="96" rx="6"/><text class="h" x="766" y="166">Worker</text><text x="836" y="165">也是 Claude Code 或 Codex</text><text x="766" y="191">為一個 Task 啟動，有自己的 session</text><text x="766" y="215">寫程式、跑測試</text>
+<path class="paper" d="M732 276H868L880 290H1050V406H732z"/><text class="h" x="750" y="312">Worktree</text><text x="840" y="312">另一個 branch</text>
+<rect class="agent" x="750" y="326" width="282" height="62" rx="6"/><text class="h" x="766" y="363">Worker</text><text x="836" y="362">另一個 Task</text>
+<path class="line strong" d="M92 332V530H268" marker-end="url(#tip-blue)"/><path class="line strong" d="M92 458H268" marker-end="url(#tip-blue)"/>
+<rect class="bot" x="272" y="434" width="280" height="48" rx="8"/><text class="b" x="292" y="463">專案 B 的 PM</text>
+<rect class="bot" x="272" y="506" width="280" height="48" rx="8"/><text class="b" x="292" y="535">專案 C 的 PM</text>
+<path class="line strong" d="M552 458H728" marker-end="url(#tip-blue)"/><path class="line strong" d="M552 530H728" marker-end="url(#tip-blue)"/>
+<rect class="paper" x="732" y="434" width="318" height="48"/><text x="750" y="463">自己的 worker 和 worktree</text>
+<rect class="paper" x="732" y="506" width="318" height="48"/><text x="750" y="535">自己的 worker 和 worktree</text>
+</svg>
+<svg class="narrow" viewBox="0 0 350 838" role="img" aria-labelledby="arch-text">
+<circle class="you" cx="175" cy="32" r="30"/><text class="inv m" x="175" y="38" style="font-size:18px">你</text>
+<rect class="orca" x="2" y="104" width="346" height="732" rx="10"/>
+<path class="line strong" d="M150 62V158" marker-end="url(#tip-blue)"/><text class="e" x="138" y="88">需求、決定</text>
+<path class="line strong" d="M200 160V64" marker-end="url(#tip-blue)"/><text x="212" y="88">結果、問題</text>
+<text class="h" x="16" y="138">Orca</text>
+<rect class="bot" x="14" y="162" width="322" height="238" rx="8"/>
+<text class="h" x="28" y="190">Bot</text><text x="68" y="189">長期的角色：專案 A 的 PM</text>
+<rect class="paper" x="28" y="204" width="294" height="36" rx="3"/><text class="b" x="40" y="227">記憶</text><text class="q" x="78" y="227">SOUL.md、MEMORY.md</text>
+<path class="paper" d="M40 250H310a12 12 0 0 1 12 12V290a12 12 0 0 1 -12 12H70L52 314V302H40a12 12 0 0 1 -12 -12V262a12 12 0 0 1 12 -12z"/><text class="b" x="40" y="272">Session</text><text class="q" x="40" y="292">你和它的一段對話，可以有好幾段</text>
+<rect class="agent" x="28" y="324" width="294" height="62" rx="6"/><text class="b" x="40" y="350">Claude Code 或 Codex</text><text x="40" y="372">規劃、派工、檢查證據</text>
+<path class="line strong" d="M90 400V500" marker-end="url(#tip-blue)"/>
+<path class="paper" d="M22 412H160L176 428V482H22z"/><path class="line" d="M160 412V428H176" style="stroke-width:1.5"/><text class="h" x="34" y="438">Task</text><text x="34" y="462">目標和要附的證據</text>
+<path class="line" d="M290 502V402" marker-end="url(#tip)"/><text class="e" x="280" y="456">回報、提問</text>
+<path class="paper" d="M14 504H130L142 518H336V672H14z"/><text class="h" x="28" y="542">Worktree</text><text x="118" y="542">獨立目錄，自己的 branch</text>
+<rect class="agent" x="28" y="556" width="294" height="102" rx="6"/><text class="h" x="40" y="582">Worker</text><text x="110" y="581">Claude Code 或 Codex</text><text x="40" y="608">為一個 Task 啟動，有自己的 session</text><text x="40" y="634">寫程式、跑測試</text>
+<path class="paper" d="M14 686H130L142 700H336V734H14z"/><text class="b" x="28" y="718">Worktree</text><text x="160" y="722">另一個 Task 的 worker</text>
+<rect class="bot" x="14" y="756" width="154" height="40" rx="8"/><text class="b m" x="91" y="781">專案 B 的 PM</text>
+<rect class="bot" x="182" y="756" width="154" height="40" rx="8"/><text class="b m" x="259" y="781">專案 C 的 PM</text>
+<text class="q m" x="175" y="821">各有自己的 worker 和 worktree</text>
+</svg>
+<figcaption class="key"><span><i></i>Orca 提供的</span><span><i class="dashed"></i>你選的 agent 提供的</span></figcaption>
+<p class="off" id="arch-text">你把需求和決定交給 bot，也就是專案的 PM；結果和問題回到你手上。Bot 是長期的角色，有自己的角色檔和記憶；session 是你和它的一段對話。PM 把一個 Task 派給 worker，內容是目標和要附的證據。Worker 為一個 Task 啟動，在自己的 worktree 和 branch 裡寫程式、跑測試，再向 PM 回報或提問。Orca 提供 bot、session、訊息傳遞和 worktree；bot 和 worker 的思考與寫程式，由你選用的 Claude Code 或 Codex 負責。專案 B、C 也各有自己的 PM、worker 和 worktree。</p>
+</figure>
+</section>
+
+<section id="screen">
+<h2>打開 Orca，就看到誰在等你</h2>
+<figure class="shot">
+<div><img src="orca-bots-overview.png" width="644" height="1400" alt="Orca 的 Bots 列表：五個 bot，大多以專案命名。第一個標示「1 項需要你」，前三個的主聊天底下列有 worker。">
+<span class="mark" style="left:0;top:8.6%" aria-hidden="true">1</span><span class="mark" style="left:50%;top:10%" aria-hidden="true">2</span><span class="mark" style="left:38%;top:32.3%" aria-hidden="true">3</span><span class="mark" style="left:9%;top:45.4%" aria-hidden="true">4</span></div>
+<ol>
+<li><span class="mark">1</span><p><b>Bot</b>大多一個專案一位負責人，也就是 PM。</p></li>
+<li><span class="mark">2</span><p><b>需要你</b>有事等你決定時，會標在 bot 名字下面。</p></li>
+<li><span class="mark">3</span><p><b>主聊天</b>你和 PM 講話的地方。</p></li>
+<li><span class="mark">4</span><p><b>Worker</b>PM 派出去的工作，各有自己的 session。</p></li>
+</ol>
+</figure>
+</section>
+
+<section id="blocked">
+<h2>Worker 卡住，問題會回到你手上</h2>
+<p>PM 不必一直盯著。Worker 回報或提問時，Orca 會喚醒 PM。</p>
+<figure class="seq" aria-label="循序圖：你、PM bot、Worker 之間的八個步驟">
+<b class="o">你</b><b class="p">PM bot</b><b>Worker</b>
+<div>
+<i style="left:16.667%"></i><i style="left:50%"></i><i style="left:83.333%"></i>
+<ol>
+<li class="ab r">1 提出需求</li>
+<li class="bc r">2 分派任務</li>
+<li class="bc l">3 回報阻塞</li>
+<li class="ab l">4 彙整選項，請你決定</li>
+<li class="ab r yours">5 你做決定</li>
+<li class="bc r">6 傳達決定，繼續工作</li>
+<li class="bc l">7 回報完成與測試結果</li>
+<li class="ab l">8 檢查後請你驗收</li>
+</ol>
+<div class="hold">等待<br>決定</div>
+</div>
+</figure>
+<figure class="route" aria-label="PM 收到問題後的兩條路：影響大的送到你面前，其餘由 PM 決定">
+<b>PM 收到問題，先看影響多大</b>
+<div>
+<section class="yours"><h3>影響大：由你決定</h3><ul><li>系統架構</li><li>Database Schema</li><li>API Contract</li><li>付費服務、主要依賴</li><li>刪除資料</li><li>變更需求或範圍</li><li>push、merge、release、deploy</li><li>權限、金鑰、安全設定</li></ul></section>
+<section><h3>其餘：PM 直接處理</h3><ul><li>一般實作細節</li><li>怎麼拆 Task</li><li>Worker 的排程</li><li>已核准文件就能回答的問題</li></ul></section>
+</div>
+</figure>
+</section>
+
+<section id="case">
+<h2>測試都過了，還是被退回兩次</h2>
+<p>2026-12-26 更新履歷網站的真實過程：測試通過後，PM 和 Owner 各自又找到要改的地方。</p>
+<figure>
+<svg class="broad" viewBox="0 0 1080 440" role="img" aria-labelledby="case-text">
+<path class="line faint" d="M90 130H1070M90 240H1070M90 350H1070"/>
+<text class="h" x="0" y="136">Owner</text><text class="h" x="0" y="246">PM</text><text class="h" x="0" y="356">Worker</text>
+<path class="line strong" d="M130 130L214 240L298 130L382 350L466 240L550 350L634 130L718 350L802 130L886 240L970 130L1040 240"/>
+<g class="paper"><circle cx="130" cy="130" r="8"/><circle cx="214" cy="240" r="8"/><circle cx="298" cy="130" r="8"/><circle cx="382" cy="350" r="8"/><circle cx="550" cy="350" r="8"/><circle cx="718" cy="350" r="8"/><circle cx="802" cy="130" r="8"/><circle cx="886" cy="240" r="8"/><circle cx="970" cy="130" r="8"/><circle cx="1040" cy="240" r="8"/></g>
+<circle class="you" cx="466" cy="240" r="15"/><text class="inv m" x="466" y="245">!</text><circle class="you" cx="634" cy="130" r="15"/><text class="inv m" x="634" y="135">!</text>
+<text class="m" x="130" y="90">提出</text><text class="m" x="130" y="110">三項更新</text>
+<text class="m" x="214" y="270">看線上網站</text><text class="m" x="214" y="290">問兩個問題</text>
+<text class="m" x="298" y="110">回答</text>
+<text class="m" x="382" y="380">完成</text><text class="b m" x="382" y="400">60 項通過</text>
+<rect class="hot" x="410" y="150" width="112" height="66" rx="5"/><text class="b m" x="466" y="177">PM 抓到</text><text class="m" x="466" y="200">一張截圖太高</text>
+<text class="m" x="550" y="380">修正</text>
+<rect class="hot" x="578" y="40" width="112" height="66" rx="5"/><text class="b m" x="634" y="67">Owner 抓到</text><text class="m" x="634" y="90">還有兩處要改</text>
+<text class="m" x="718" y="380">再修改</text><text class="b m" x="718" y="400">76 項通過</text>
+<text class="b m" x="802" y="110">核准</text><text class="m" x="886" y="270">在本機 merge</text><text class="m" x="970" y="110">push</text><text class="m" x="1034" y="270">檢查線上</text><text class="m" x="1034" y="290">結案</text>
+</svg>
+<svg class="narrow" viewBox="0 0 350 690" role="img" aria-labelledby="case-text">
+<path class="line faint" d="M24 34V680M78 34V680M130 34V680"/>
+<text class="b m" x="24" y="18">Owner</text><text class="b m" x="78" y="18">PM</text><text class="b m" x="130" y="18">Worker</text>
+<path class="line strong" d="M24 50L78 100L24 150L130 200L78 270L130 340L24 400L130 470L24 520L78 570L24 620L78 670"/>
+<g class="paper"><circle cx="24" cy="50" r="7"/><circle cx="78" cy="100" r="7"/><circle cx="24" cy="150" r="7"/><circle cx="130" cy="200" r="7"/><circle cx="130" cy="340" r="7"/><circle cx="130" cy="470" r="7"/><circle cx="24" cy="520" r="7"/><circle cx="78" cy="570" r="7"/><circle cx="24" cy="620" r="7"/><circle cx="78" cy="670" r="7"/></g>
+<circle class="you" cx="78" cy="270" r="13"/><text class="inv m" x="78" y="275">!</text><circle class="you" cx="24" cy="400" r="13"/><text class="inv m" x="24" y="405">!</text>
+<text x="160" y="55">提出三項更新</text><text x="160" y="105">看線上網站，問兩個問題</text><text x="160" y="155">回答</text>
+<text x="160" y="205">完成，</text><text class="b" x="202" y="205">60 項檢查通過</text>
+<rect class="hot" x="152" y="240" width="190" height="60" rx="5"/><text class="b" x="164" y="265">PM 抓到</text><text x="164" y="287">一張截圖太高，退回</text>
+<text x="160" y="345">修正</text>
+<rect class="hot" x="152" y="370" width="190" height="60" rx="5"/><text class="b" x="164" y="395">Owner 抓到</text><text x="164" y="417">還有兩處要改</text>
+<text x="160" y="475">再修改，</text><text class="b" x="216" y="475">76 項檢查通過</text>
+<text class="b" x="160" y="525">核准</text><text x="160" y="575">在本機 merge</text><text x="160" y="625">push</text><text x="160" y="675">檢查線上網站，結案</text>
+</svg>
+<p class="off" id="case-text">時間軸：Owner 提出三項更新；PM 看過線上網站，問兩個問題；Owner 回答；Worker 完成，60 項檢查通過；PM 抓到一張截圖太高，退回；Worker 修正；Owner 看過截圖，抓到兩處要改；Worker 再修改，76 項檢查通過；Owner 核准；PM 在本機 merge；Owner push；PM 檢查線上網站，結案。</p>
+<figcaption>公開的 repository：<a href="https://github.com/MinKuanIsHere/min-kuan-cv">MinKuanIsHere/min-kuan-cv</a></figcaption>
+</figure>
+</section>
+
+<section id="limits">
+<h2>代價是更多 token</h2>
+<ul class="facts wide">
+<li>PM 管理 session 會多出 LLM 呼叫。多用多少、成果是否變好，都沒有量測。</li>
+<li>PM 的角色是指示，不是權限鎖。重要的限制要另外用工具權限和 branch protection 把關。</li>
+<li>長期任務下，PM 自己也可能累積太多 session，或許需要適時 compact。</li>
+</ul>
+<a class="next" href="orca-usage.html">下一章：用法與 Prompt →</a>
+</section>
+</main>
+<footer><p>作者：<a href="https://minkuanishere.github.io/min-kuan-cv/">陳旻寬 Min-Kuan Chen</a></p><p class="small"><a href="https://github.com/MinKuanIsHere/orca-pm-kit">orca-pm-kit</a><a href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/LICENSE">MIT License</a></p></footer>
+</div>
+
+<div id="en" lang="en" data-title="Meet Orca: one project, one PM" hidden>
+<header class="top">
+<nav class="chapters" aria-label="Chapters"><ul><li><a href="orca-intro.html#en" aria-current="page">1 Meet Orca</a></li><li><a href="orca-usage.html#en">2 Usage and prompts</a></li></ul></nav>
+<a class="switch" href="#zh" lang="zh-Hant" hreflang="zh-Hant">中文</a>
+<nav class="places" aria-label="On this page"><ul><li><a href="#en-why">Why</a></li><li><a href="#en-structure">Structure</a></li><li><a href="#en-screen">Screen</a></li><li><a href="#en-blocked">Blocked</a></li><li><a href="#en-case">Case</a></li><li><a href="#en-limits">Cost</a></li></ul></nav>
+</header>
+<div class="lead"><h1>One project, one PM</h1><p>You talk only to the PM bot. It dispatches the work, manages the sessions and brings the results back for you to decide.</p></div>
+<main>
+
+<section id="en-why">
+<h2>Too many sessions, and you become the switchboard</h2>
+<figure class="pair">
+<div>
+<h3>Before: you keep track of every session</h3>
+<svg viewBox="0 0 360 330" role="img" aria-label="You are in the middle, connected directly to nine sessions in three projects. Some may be finished, some may be waiting for you, and for one you no longer know why you opened it.">
+<path class="line" d="M180 150L96 43M180 150L96 85M180 150L96 127M180 150L264 43M180 150L264 85M180 150L264 127M180 150L61 266M180 150L180 266M180 150L299 266"/>
+<circle class="you" cx="180" cy="150" r="30"/><text class="inv m" x="180" y="156" style="font-size:17px">You</text>
+<text class="b" x="6" y="18">Project A</text>
+<rect class="paper" x="6" y="28" width="90" height="32" rx="4"/><text class="m" x="51" y="49">feature</text>
+<rect class="hot" x="6" y="70" width="90" height="32" rx="4"/><text class="b m" x="51" y="91">finished?</text>
+<rect class="paper" x="6" y="112" width="90" height="32" rx="4"/><text class="m" x="51" y="133">design</text>
+<text class="b e" x="354" y="18">Project B</text>
+<rect class="hot" x="264" y="28" width="90" height="32" rx="4"/><text class="b m" x="309" y="49">waiting?</text>
+<rect class="paper" x="264" y="70" width="90" height="32" rx="4"/><text class="m" x="309" y="91">feature</text>
+<rect class="paper" x="264" y="112" width="90" height="32" rx="4"/><text class="m" x="309" y="133">why open?</text>
+<rect class="paper" x="16" y="268" width="90" height="32" rx="4"/><text class="m" x="61" y="289">branch</text>
+<rect class="hot" x="135" y="268" width="90" height="32" rx="4"/><text class="b m" x="180" y="289">waiting?</text>
+<rect class="paper" x="254" y="268" width="90" height="32" rx="4"/><text class="m" x="299" y="289">feature</text>
+<text class="b m" x="180" y="323">Project C</text>
+</svg>
+</div>
+<div>
+<h3>Now: you go to one PM per project</h3>
+<svg viewBox="0 0 360 330" role="img" aria-label="You are connected to three PMs only, one per project. Each PM manages the sessions of its own workers.">
+<path class="line strong" d="M180 40L58 118" marker-end="url(#tip-blue)"/><path class="line strong" d="M180 40V118" marker-end="url(#tip-blue)"/><path class="line strong" d="M180 40L302 118" marker-end="url(#tip-blue)"/>
+<circle class="you" cx="180" cy="34" r="30"/><text class="inv m" x="180" y="40" style="font-size:17px">You</text>
+<path class="line" d="M58 176V212" marker-end="url(#tip)"/><path class="line" d="M180 176V212" marker-end="url(#tip)"/><path class="line" d="M302 176V212" marker-end="url(#tip)"/>
+<rect class="bot" x="6" y="120" width="104" height="56" rx="6"/><text class="b m" x="58" y="143">PM</text><text class="m" x="58" y="164">Project A</text>
+<rect class="bot" x="128" y="120" width="104" height="56" rx="6"/><text class="b m" x="180" y="143">PM</text><text class="m" x="180" y="164">Project B</text>
+<rect class="bot" x="250" y="120" width="104" height="56" rx="6"/><text class="b m" x="302" y="143">PM</text><text class="m" x="302" y="164">Project C</text>
+<rect class="paper" x="6" y="214" width="104" height="32" rx="4"/><text class="m" x="58" y="235">worker</text>
+<rect class="paper" x="6" y="254" width="104" height="32" rx="4"/><text class="m" x="58" y="275">worker</text>
+<rect class="paper" x="128" y="214" width="104" height="32" rx="4"/><text class="m" x="180" y="235">worker</text>
+<rect class="paper" x="250" y="214" width="104" height="32" rx="4"/><text class="m" x="302" y="235">worker</text>
+<text class="q m" x="180" y="315">The PM manages the worker sessions</text>
+</svg>
+</div>
+</figure>
+</section>
+
+<section id="en-structure">
+<h2>Orca connects, the agent thinks</h2>
+<p>Orca itself is not an agent. The thinking and coding is done by the one you choose: Claude Code or Codex.</p>
+<figure>
+<svg class="broad" viewBox="0 0 1080 590" role="img" aria-labelledby="en-arch-text">
+<circle class="you" cx="92" cy="246" r="46"/><text class="inv m" x="92" y="254" style="font-size:23px">You</text>
+<text class="b m" x="86" y="318">Product Owner</text>
+<rect class="orca" x="232" y="14" width="840" height="562" rx="12"/>
+<text class="h" x="256" y="50">Orca</text><text class="q" x="312" y="49">provides bots, sessions, messages and worktrees</text>
+<path class="line strong" d="M146 226H268" marker-end="url(#tip-blue)"/><text class="m" x="190" y="196">requests,</text><text class="m" x="190" y="214">decisions</text>
+<path class="line strong" d="M270 266H148" marker-end="url(#tip-blue)"/><text class="m" x="190" y="288">results,</text><text class="m" x="190" y="306">problems</text>
+<rect class="bot" x="272" y="76" width="280" height="330" rx="8"/>
+<text class="h" x="292" y="110">Bot</text><text x="334" y="109">lasting role: project A’s PM</text>
+<rect class="paper" x="292" y="128" width="240" height="60" rx="3"/><text class="b" x="308" y="153">Role and memory</text><text class="q" x="308" y="175">SOUL.md, MEMORY.md</text>
+<path class="paper" d="M304 204H520a12 12 0 0 1 12 12V252a12 12 0 0 1 -12 12H336L318 280V264H304a12 12 0 0 1 -12 -12V216a12 12 0 0 1 12 -12z"/><text class="b" x="308" y="229">Session</text><text class="q" x="308" y="250">one conversation; can be many</text>
+<rect class="agent" x="292" y="302" width="240" height="68" rx="6"/><text class="b" x="308" y="326">Claude Code or Codex</text><text x="308" y="349">plans, dispatches, checks</text>
+<path class="line strong" d="M552 150H728" marker-end="url(#tip-blue)"/>
+<path class="paper" d="M568 112H690L708 130V188H568z"/><path class="line" d="M690 112V130H708" style="stroke-width:1.5"/><text class="h" x="580" y="142">Task</text><text x="580" y="163">one goal, and the</text><text x="580" y="181">evidence to bring</text>
+<path class="line" d="M730 220H554" marker-end="url(#tip)"/><text class="m" x="640" y="241">reports, questions</text>
+<path class="line strong" d="M552 326H728" marker-end="url(#tip-blue)"/><path class="paper" d="M604 306H662L676 320V346H604z"/><text class="b m" x="638" y="332">Task</text>
+<path class="line" d="M730 376H554" marker-end="url(#tip)"/>
+<path class="paper" d="M732 86H868L880 100H1050V250H732z"/><text class="h" x="750" y="122">Worktree</text><text x="848" y="122">own folder, own branch</text>
+<rect class="agent" x="750" y="138" width="282" height="96" rx="6"/><text class="h" x="766" y="166">Worker</text><text x="838" y="165">Claude Code or Codex too</text><text x="766" y="191">started for one Task, own session</text><text x="766" y="215">writes code, runs tests</text>
+<path class="paper" d="M732 276H868L880 290H1050V406H732z"/><text class="h" x="750" y="312">Worktree</text><text x="848" y="312">another branch</text>
+<rect class="agent" x="750" y="326" width="282" height="62" rx="6"/><text class="h" x="766" y="363">Worker</text><text x="838" y="362">another Task</text>
+<path class="line strong" d="M92 332V530H268" marker-end="url(#tip-blue)"/><path class="line strong" d="M92 458H268" marker-end="url(#tip-blue)"/>
+<rect class="bot" x="272" y="434" width="280" height="48" rx="8"/><text class="b" x="292" y="463">Project B’s PM</text>
+<rect class="bot" x="272" y="506" width="280" height="48" rx="8"/><text class="b" x="292" y="535">Project C’s PM</text>
+<path class="line strong" d="M552 458H728" marker-end="url(#tip-blue)"/><path class="line strong" d="M552 530H728" marker-end="url(#tip-blue)"/>
+<rect class="paper" x="732" y="434" width="318" height="48"/><text x="750" y="463">its own workers and worktrees</text>
+<rect class="paper" x="732" y="506" width="318" height="48"/><text x="750" y="535">its own workers and worktrees</text>
+</svg>
+<svg class="narrow" viewBox="0 0 350 838" role="img" aria-labelledby="en-arch-text">
+<circle class="you" cx="175" cy="32" r="30"/><text class="inv m" x="175" y="38" style="font-size:17px">You</text>
+<rect class="orca" x="2" y="104" width="346" height="732" rx="10"/>
+<path class="line strong" d="M150 62V158" marker-end="url(#tip-blue)"/><text class="e" x="138" y="88">requests, decisions</text>
+<path class="line strong" d="M200 160V64" marker-end="url(#tip-blue)"/><text x="212" y="88">results, problems</text>
+<text class="h" x="16" y="138">Orca</text>
+<rect class="bot" x="14" y="162" width="322" height="238" rx="8"/>
+<text class="h" x="28" y="190">Bot</text><text x="70" y="189">lasting role: project A’s PM</text>
+<rect class="paper" x="28" y="204" width="294" height="36" rx="3"/><text class="b" x="40" y="227">Memory</text><text class="q" x="108" y="227">SOUL.md, MEMORY.md</text>
+<path class="paper" d="M40 250H310a12 12 0 0 1 12 12V290a12 12 0 0 1 -12 12H70L52 314V302H40a12 12 0 0 1 -12 -12V262a12 12 0 0 1 12 -12z"/><text class="b" x="40" y="272">Session</text><text class="q" x="40" y="292">one conversation; can be many</text>
+<rect class="agent" x="28" y="324" width="294" height="62" rx="6"/><text class="b" x="40" y="350">Claude Code or Codex</text><text x="40" y="372">plans, dispatches, checks</text>
+<path class="line strong" d="M90 400V500" marker-end="url(#tip-blue)"/>
+<path class="paper" d="M22 412H172L188 428V488H22z"/><path class="line" d="M172 412V428H188" style="stroke-width:1.5"/><text class="h" x="34" y="438">Task</text><text x="34" y="459">one goal, and the</text><text x="34" y="478">evidence to bring</text>
+<path class="line" d="M290 502V402" marker-end="url(#tip)"/><text class="e" x="280" y="446">reports,</text><text class="e" x="280" y="464">questions</text>
+<path class="paper" d="M14 504H130L142 518H336V672H14z"/><text class="h" x="28" y="542">Worktree</text><text x="126" y="542">own folder, own branch</text>
+<rect class="agent" x="28" y="556" width="294" height="102" rx="6"/><text class="h" x="40" y="582">Worker</text><text x="112" y="581">Claude Code or Codex too</text><text x="40" y="608">started for one Task, own session</text><text x="40" y="634">writes code, runs tests</text>
+<path class="paper" d="M14 686H130L142 700H336V734H14z"/><text class="b" x="28" y="718">Worktree</text><text x="160" y="722">another Task’s worker</text>
+<rect class="bot" x="14" y="756" width="154" height="40" rx="8"/><text class="b m" x="91" y="781">Project B’s PM</text>
+<rect class="bot" x="182" y="756" width="154" height="40" rx="8"/><text class="b m" x="259" y="781">Project C’s PM</text>
+<text class="q m" x="175" y="821">with their own workers and worktrees</text>
+</svg>
+<figcaption class="key"><span><i></i>Provided by Orca</span><span><i class="dashed"></i>Provided by the agent you choose</span></figcaption>
+<p class="off" id="en-arch-text">You give requests and decisions to a bot, the project’s PM; results and problems come back to you. A bot is a lasting role with its own role file and memory, and a session is one conversation with it. The PM gives a Task to a worker: a goal and the evidence to bring. A worker is started for one Task, writes code and runs tests in its own worktree and branch, then reports or asks the PM. Orca provides the bots, sessions, messages and worktrees; the thinking and coding of bots and workers is done by Claude Code or Codex. Projects B and C each have their own PM, workers and worktrees too.</p>
+</figure>
+</section>
+
+<section id="en-screen">
+<h2>Open Orca and see who is waiting for you</h2>
+<figure class="shot">
+<div><img src="orca-bots-overview.png" width="644" height="1400" alt="Orca’s Bots list, in Traditional Chinese: five bots, most named after a project. The first is marked “1 item needs you”, and the first three have workers listed under their main chat.">
+<span class="mark" style="left:0;top:8.6%" aria-hidden="true">1</span><span class="mark" style="left:50%;top:10%" aria-hidden="true">2</span><span class="mark" style="left:38%;top:32.3%" aria-hidden="true">3</span><span class="mark" style="left:9%;top:45.4%" aria-hidden="true">4</span></div>
+<div class="legend"><ol>
+<li><span class="mark">1</span><p><b>Bot</b>Mostly one per project, its PM. 負責人 means “person in charge”.</p></li>
+<li><span class="mark">2</span><p><b>Needs you</b>1 項需要你 means “1 item needs you”: something waits for your decision.</p></li>
+<li><span class="mark">3</span><p><b>Main chat</b>主聊天 is where you talk to the PM.</p></li>
+<li><span class="mark">4</span><p><b>Worker</b>Work the PM has dispatched, each in its own session.</p></li>
+</ol><p class="small">The interface in this screenshot is in Traditional Chinese.</p></div>
+</figure>
+</section>
+
+<section id="en-blocked">
+<h2>When a worker is stuck, the question comes back to you</h2>
+<p>The PM does not have to keep watching. Orca wakes it when a worker reports or asks.</p>
+<figure class="seq" aria-label="Sequence diagram: eight steps between you, the PM bot and a worker">
+<b class="o">You</b><b class="p">PM bot</b><b>Worker</b>
+<div>
+<i style="left:16.667%"></i><i style="left:50%"></i><i style="left:83.333%"></i>
+<ol>
+<li class="ab r">1 Make a request</li>
+<li class="bc r">2 Assign the task</li>
+<li class="bc l">3 Report a blocker</li>
+<li class="ab l">4 Sum up options, ask you</li>
+<li class="ab r yours">5 You decide</li>
+<li class="bc r">6 Pass it on, work resumes</li>
+<li class="bc l">7 Report work and tests</li>
+<li class="ab l">8 Check, ask you to accept</li>
+</ol>
+<div class="hold">Waits</div>
+</div>
+</figure>
+<figure class="route" aria-label="Two ways a question can go: high impact comes to you, the PM decides the rest">
+<b>The PM first asks: how big is the impact?</b>
+<div>
+<section class="yours"><h3>High impact: you decide</h3><ul><li>Architecture</li><li>Database schema</li><li>API contract</li><li>Paid services, major dependencies</li><li>Deleting data</li><li>Changing requirements or scope</li><li>Push, merge, release, deploy</li><li>Permissions, keys, security</li></ul></section>
+<section><h3>The rest: the PM handles it</h3><ul><li>Ordinary implementation details</li><li>How to split Tasks</li><li>When workers run</li><li>Questions an approved document answers</li></ul></section>
+</div>
+</figure>
+</section>
+
+<section id="en-case">
+<h2>The tests passed, and it was still sent back twice</h2>
+<p>How a CV website was really updated on 2026-12-26: after the tests passed, the PM and the Owner each found something to change.</p>
+<figure>
+<svg class="broad" viewBox="0 0 1080 440" role="img" aria-labelledby="en-case-text">
+<path class="line faint" d="M90 130H1070M90 240H1070M90 350H1070"/>
+<text class="h" x="0" y="136">Owner</text><text class="h" x="0" y="246">PM</text><text class="h" x="0" y="356">Worker</text>
+<path class="line strong" d="M130 130L214 240L298 130L382 350L466 240L550 350L634 130L718 350L802 130L886 240L970 130L1030 240"/>
+<g class="paper"><circle cx="130" cy="130" r="8"/><circle cx="214" cy="240" r="8"/><circle cx="298" cy="130" r="8"/><circle cx="382" cy="350" r="8"/><circle cx="550" cy="350" r="8"/><circle cx="718" cy="350" r="8"/><circle cx="802" cy="130" r="8"/><circle cx="886" cy="240" r="8"/><circle cx="970" cy="130" r="8"/><circle cx="1030" cy="240" r="8"/></g>
+<circle class="you" cx="466" cy="240" r="15"/><text class="inv m" x="466" y="245">!</text><circle class="you" cx="634" cy="130" r="15"/><text class="inv m" x="634" y="135">!</text>
+<text class="m" x="130" y="90">asks for</text><text class="m" x="130" y="110">three updates</text>
+<text class="m" x="214" y="270">checks the site,</text><text class="m" x="214" y="290">asks 2 questions</text>
+<text class="m" x="298" y="110">answers</text>
+<text class="m" x="382" y="380">done</text><text class="b m" x="382" y="400">60 checks pass</text>
+<rect class="hot" x="406" y="138" width="120" height="78" rx="5"/><text class="b m" x="466" y="161">PM catches</text><text class="m" x="466" y="182">a screenshot</text><text class="m" x="466" y="201">that is too tall</text>
+<text class="m" x="550" y="380">fixes it</text>
+<rect class="hot" x="560" y="40" width="148" height="66" rx="5"/><text class="b m" x="634" y="67">Owner catches</text><text class="m" x="634" y="90">two more changes</text>
+<text class="m" x="718" y="380">makes them</text><text class="b m" x="718" y="400">76 checks pass</text>
+<text class="b m" x="802" y="110">approves</text><text class="m" x="886" y="270">merges locally</text><text class="m" x="970" y="110">pushes</text><text class="m" x="1020" y="270">checks live,</text><text class="m" x="1020" y="290">closes it</text>
+</svg>
+<svg class="narrow" viewBox="0 0 350 690" role="img" aria-labelledby="en-case-text">
+<path class="line faint" d="M24 34V680M78 34V680M130 34V680"/>
+<text class="b m" x="25" y="18">Owner</text><text class="b m" x="78" y="18">PM</text><text class="b m" x="130" y="18">Worker</text>
+<path class="line strong" d="M24 50L78 100L24 150L130 200L78 270L130 340L24 400L130 470L24 520L78 570L24 620L78 670"/>
+<g class="paper"><circle cx="24" cy="50" r="7"/><circle cx="78" cy="100" r="7"/><circle cx="24" cy="150" r="7"/><circle cx="130" cy="200" r="7"/><circle cx="130" cy="340" r="7"/><circle cx="130" cy="470" r="7"/><circle cx="24" cy="520" r="7"/><circle cx="78" cy="570" r="7"/><circle cx="24" cy="620" r="7"/><circle cx="78" cy="670" r="7"/></g>
+<circle class="you" cx="78" cy="270" r="13"/><text class="inv m" x="78" y="275">!</text><circle class="you" cx="24" cy="400" r="13"/><text class="inv m" x="24" y="405">!</text>
+<text x="160" y="55">asks for three updates</text><text x="160" y="96">checks the site,</text><text x="160" y="115">asks 2 questions</text><text x="160" y="155">answers</text>
+<text x="160" y="196">done,</text><text class="b" x="160" y="215">60 checks pass</text>
+<rect class="hot" x="152" y="240" width="190" height="60" rx="5"/><text class="b" x="164" y="265">PM catches</text><text x="164" y="287">one screenshot too tall</text>
+<text x="160" y="345">fixes it</text>
+<rect class="hot" x="152" y="370" width="190" height="60" rx="5"/><text class="b" x="164" y="395">Owner catches</text><text x="164" y="417">two more changes</text>
+<text x="160" y="466">makes them,</text><text class="b" x="160" y="485">76 checks pass</text>
+<text class="b" x="160" y="525">approves</text><text x="160" y="575">merges locally</text><text x="160" y="625">pushes</text><text x="160" y="675">checks live, closes it</text>
+</svg>
+<p class="off" id="en-case-text">Timeline: the Owner asks for three updates; the PM checks the live site and asks two questions; the Owner answers; the worker finishes and 60 checks pass; the PM finds one screenshot too tall and sends it back; the worker fixes it; the Owner reviews the screenshots and finds two more changes; the worker makes them and 76 checks pass; the Owner approves; the PM merges locally; the Owner pushes; the PM checks the live site and closes the task.</p>
+<figcaption>Public repository: <a href="https://github.com/MinKuanIsHere/min-kuan-cv">MinKuanIsHere/min-kuan-cv</a></figcaption>
+</figure>
+</section>
+
+<section id="en-limits">
+<h2>The price is more tokens</h2>
+<ul class="facts wide">
+<li>A PM that manages sessions adds LLM calls. How many more, and whether results get better, has not been measured.</li>
+<li>The PM role is a set of instructions, not a lock. Back the important limits with tool permissions and branch protection.</li>
+<li>On long-running work a PM may collect too many sessions of its own, and they may need compacting from time to time.</li>
+</ul>
+<a class="next" href="orca-usage.html#en">Next: Usage and prompts →</a>
+</section>
+</main>
+<footer><p>Author: <a href="https://minkuanishere.github.io/min-kuan-cv/">Min-Kuan Chen</a></p><p class="small"><a href="https://github.com/MinKuanIsHere/orca-pm-kit">orca-pm-kit</a><a href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/LICENSE">MIT License</a></p></footer>
+</div>
+<script src="pages.js"></script>
+</body>
+</html>
