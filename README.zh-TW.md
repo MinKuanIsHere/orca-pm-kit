@@ -11,7 +11,7 @@
 
 它們也會隨 skill 一起安裝。問 bot「這套怎麼用？」，它會給你本機檔案的位置。
 
-背景說明：[使用筆記](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md) · [原始 playbook](https://minkuanishere.github.io/ai-field-notes/orca/playbook.html)（事前規劃筆記）
+背景說明：我的[使用筆記](docs/field-note.zh-TW.md)，談為什麼一個專案用一個 PM、代價是什麼，以及我用 Orca 做的專案。
 
 ## 誰做什麼
 
@@ -89,9 +89,9 @@ cp -r orca-pm-kit/skills/orca-pm-setup ~/.claude/skills/
 - 用 headless Claude Code 在臨時資料夾中進行的八段對話，多數資料夾模仿 Orca bot 的結構
 - 在三個真正的 Orca bot 上執行唯讀檢查
 - 兩頁圖解說明的中英文版在手機、平板和桌面寬度下的顯示，以及列印成 PDF，只用 Chromium 測過
-- 兩種安裝方式，從這個 repository 的本機副本裝到臨時的 home 資料夾
+- 2026-12-27 從 GitHub 安裝，使用 `npx` 和複製資料夾兩種方式：裝好的檔案和這個 repository 完全相同
 
-沒有測試：在真正的 Orca bot 上完成設定、從 GitHub 安裝、用 Codex 或其他 agent 進行設定對話、macOS、Windows、3.14 以外的 Python 版本。也沒有量測這套設定是否讓成果變好。
+沒有測試：在真正的 Orca bot 上完成設定、用 Codex 或其他 agent 進行設定對話、macOS、Windows、3.14 以外的 Python 版本。也沒有量測這套設定是否讓成果變好。
 
 ## 限制
 

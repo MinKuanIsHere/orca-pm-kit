@@ -1,0 +1,60 @@
+# 一個專案，一個 PM：我如何用 Orca 管理多個 AI agent
+
+[English](field-note.md) | 繁體中文
+
+陳旻寬 Min-Kuan Chen · 2026-12-24，2026-12-27 修訂
+
+我同時進行多個專案，每個專案又可能有好幾個 AI agent session，注意力一直被切碎。現在我用 [Orca](https://github.com/stablyai/orca) 讓每個專案有一個 PM bot：我只跟 PM 溝通，由 PM 派工、管理 session、彙整結果。代價是 LLM 呼叫次數和 token 使用量會增加。
+
+[![影片縮圖：Orca 多專案 Agent 管理，一個專案一位 PM Bot](https://i.ytimg.com/vi/4xWEkGJYmog/maxresdefault.jpg)](https://youtu.be/4xWEkGJYmog)
+
+*[到 YouTube 觀看示範影片](https://youtu.be/4xWEkGJYmog)*
+
+## 遇到的問題
+
+我原本的做法是一個 VS Code 或 terminal 對應一個 project/repo，也就是一個 AI agent 的聊天 session。但任務不同時，我也會在同一個 repo 裡開不同的 session，例如依 feature 或 branch 分開，或只是想詢問架構。當 session 變多、時間拉長，我會忘記它們之間的關聯，以及當初開它們的目的。
+
+同時進行多個 project 時，視窗也要不斷切換。我還得隨時注意哪個 session 已經完成、正在等我回應，而且要切過去才會知道。注意力變得很碎片化，一直在 context switch。
+
+## Orca 的兩種用法
+
+**平行跑，再挑一個。** 就我所知，過去有人用 Orca 平行串接 Claude Code、Codex、Grok 等 AI agent。例如要設計一個 UI 的 HTML，就讓 Orca 平行跑 3 個 worker，再由開發者選出最好的。
+
+**一個專案，一個 PM。** 上面當然也是一種用法，但我比較希望有一個 bot 幫我管理一個 project/repo，也就是有一個 PM（負責人）幫我派工，派出去的工作都有自己的 session。下命令、取得資訊、彙整結果，我都透過 PM。
+
+Worker 遇到阻塞時會回報 PM，PM 彙整後請我決策，再把決策傳回 worker。[認識 Orca](https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#blocked) 有逐步的流程圖。
+
+想設定這樣的 PM，安裝[設定 skill](../README.zh-TW.md#安裝)，再對你的 bot 說一句話就可以。
+
+## 優點
+
+- **不用自己管理 session。** 每件派出去的工作都有自己的 session，由 PM 管理。
+- **每個專案只有一個窗口。** 我只需要跟 PM 溝通，就可以同時管理多個 project。
+- **可以沿用已經訂閱的 agent 服務。** Orca 支援 Claude Code、Codex、Grok、Gemini 等 agent（[支援清單](https://orca.dev/docs/agents/supported)），並[沿用你既有的訂閱與 key](https://orca.dev/docs/migrate-from-conductor)。
+
+## 代價與限制
+
+- **token 會用得更多。** 因為需要 PM 來管理 session，勢必會多幾次 AI agent/LLM 呼叫，token 使用量自然也會上升不少。我沒有實際量測增加了多少。
+- **Orca 不是 agent，而是 agent 管理器。** agent framework 還是仰賴各家 agent provider。Orca 本身不提供自訂 LLM endpoint；可用的模型與 endpoint 取決於你使用的 agent。
+- **PM 自己也可能累積太多 session。** 我想在長期任務下，PM 需要管理的 session 也會增加，或許也會變成一種 session slop，可能需要適時 compact 這些 session。
+- **只靠 PM 的指示還不夠。** 重要操作的限制仍需要底層權限與 repository 保護配合。
+
+## 用 Orca 做的專案
+
+- **Multi-RAG Lab**（[repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)）：用上傳的文件並排比較文字、圖片和混合 RAG（更新進行中）。
+- **Ontology RAG Lab**（[repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)）：用新聞問題比較 vector RAG、GraphRAG 和 ontology 引導的 knowledge graph，並測試哪些類型的問題需要 graph。
+- **CryptoCurrencyDataAPI**（[repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)）：即時與歷史加密貨幣 K 線圖。
+- **Prompt_for_portfolio**（[repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/?lang=zh-TW)）：風險問卷，附資產配置範例（數值為示意，不是投資建議）。
+
+我目前在兩個 RAG lab 使用這套 kit 的專案 PM 角色和 skill。另外兩個專案近期的改版，都是我透過它們各自的 Orca PM bot 完成的。
+
+## 反思
+
+作為軟體工程師，撰寫程式本身或許不再是主要任務了，當然還是要看得懂。
+
+我們的優勢在於懂工程、懂邊界、懂驗收標準，這些都是軟體工程重要的一環。過去我們從教科書閱讀抽象的架構、理解程式如何運作；現在不用再手刻程式碼，而是要學會管理 agent，讓它知道怎麼驗證與驗收。
+
+## 背景資料
+
+- [原始 playbook](https://minkuanishere.github.io/ai-field-notes/orca/playbook.html)：事前規劃筆記，不是實測紀錄；登入功能等案例為虛構。
+- Orca 官方文件：[首頁](https://orca.dev/docs)、[Bots](https://orca.dev/docs/bots)、[Orchestration](https://orca.dev/docs/cli/orchestration)、[平行 agent 範例](https://orca.dev/docs/recipes/parallel-agents)
