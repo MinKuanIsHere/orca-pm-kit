@@ -41,7 +41,7 @@ To set up a PM like this, install the [setup skill](../README.md#install) and sa
 
 ## Projects built with Orca
 
-- **Multi-RAG Lab** ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents (update in progress).
+- **Multi-RAG Lab** ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents.
 - **Ontology RAG Lab** ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
 - **CryptoCurrencyDataAPI** ([repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)): live and historical crypto candlestick charts.
 - **Prompt_for_portfolio** ([repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/)): risk questionnaire with an example asset allocation (illustrative, not investment advice).
