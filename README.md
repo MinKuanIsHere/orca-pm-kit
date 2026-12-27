@@ -88,10 +88,11 @@ Version 0.1, tested on Linux (WSL2) with Python 3.14 and Claude Code 2.1.358:
 - Automated tests for the merge, check, backup and refusal rules: `python3 -m unittest discover tests`
 - Eight conversations with headless Claude Code in throwaway folders, most of them imitating Orca's bot layout
 - The read-only check on three real Orca bots
+- A full setup on one real Orca bot, on 2026-12-27: it repaired a project PM role that had been pasted in by hand and added the three work skills
 - The two pages, in both languages, in Chromium only: at phone, tablet and desktop width, and printed to PDF
 - Installing from GitHub on 2026-12-27, with `npx` and by copying the folder: the installed files were identical to this repository
 
-Not tested: a full setup on a real Orca bot, a setup conversation with Codex or another agent, macOS, Windows, Python versions other than 3.14. Whether the kit improves results has not been measured.
+Not tested: on a real Orca bot, a first setup with no role yet and the incubator PM role; also a setup conversation with Codex or another agent, macOS, Windows, Python versions other than 3.14. Whether the kit improves results has not been measured.
 
 ## Limits
 

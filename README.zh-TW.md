@@ -88,10 +88,11 @@ cp -r orca-pm-kit/skills/orca-pm-setup ~/.claude/skills/
 - 合併、檢查、備份和拒絕規則的自動化測試：`python3 -m unittest discover tests`
 - 用 headless Claude Code 在臨時資料夾中進行的八段對話，多數資料夾模仿 Orca bot 的結構
 - 在三個真正的 Orca bot 上執行唯讀檢查
+- 2026-12-27 在一個真正的 Orca bot 上完成整套設定：修復先前手動貼上的專案 PM 角色，並加入三個工作 skill
 - 兩頁圖解說明的中英文版在手機、平板和桌面寬度下的顯示，以及列印成 PDF，只用 Chromium 測過
 - 2026-12-27 從 GitHub 安裝，使用 `npx` 和複製資料夾兩種方式：裝好的檔案和這個 repository 完全相同
 
-沒有測試：在真正的 Orca bot 上完成設定、用 Codex 或其他 agent 進行設定對話、macOS、Windows、3.14 以外的 Python 版本。也沒有量測這套設定是否讓成果變好。
+沒有測試：在真正的 Orca bot 上從零開始設定，以及設定孵化 PM；用 Codex 或其他 agent 進行設定對話、macOS、Windows、3.14 以外的 Python 版本。也沒有量測這套設定是否讓成果變好。
 
 ## 限制
 
