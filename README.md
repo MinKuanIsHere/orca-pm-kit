@@ -11,7 +11,7 @@ Two illustrated pages, in English and Traditional Chinese:
 
 They also come with the install: ask a bot "how does this PM kit work?" and it gives you the local files.
 
-Background: [field note](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md) · [original playbook](https://minkuanishere.github.io/ai-field-notes/orca/playbook.html) (planning notes, in Traditional Chinese)
+Background: my [field note](docs/field-note.md) on why I use one PM per project, what it costs, and the projects I built with Orca.
 
 ## Who does what
 
@@ -89,9 +89,9 @@ Version 0.1, tested on Linux (WSL2) with Python 3.14 and Claude Code 2.1.358:
 - Eight conversations with headless Claude Code in throwaway folders, most of them imitating Orca's bot layout
 - The read-only check on three real Orca bots
 - The two pages, in both languages, in Chromium only: at phone, tablet and desktop width, and printed to PDF
-- Both install routes into temporary home folders, from a local copy of this repository
+- Installing from GitHub on 2026-12-27, with `npx` and by copying the folder: the installed files were identical to this repository
 
-Not tested: a full setup on a real Orca bot, installing from GitHub, a setup conversation with Codex or another agent, macOS, Windows, Python versions other than 3.14. Whether the kit improves results has not been measured.
+Not tested: a full setup on a real Orca bot, a setup conversation with Codex or another agent, macOS, Windows, Python versions other than 3.14. Whether the kit improves results has not been measured.
 
 ## Limits
 
