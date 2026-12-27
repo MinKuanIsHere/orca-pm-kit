@@ -41,7 +41,7 @@ Worker 遇到阻塞時會回報 PM，PM 彙整後請我決策，再把決策傳�
 
 ## 用 Orca 做的專案
 
-- **Multi-RAG Lab**（[repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)）：用上傳的文件並排比較文字、圖片和混合 RAG（更新進行中）。
+- **Multi-RAG Lab**（[repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)）：用上傳的文件並排比較文字、圖片和混合 RAG。
 - **Ontology RAG Lab**（[repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)）：用新聞問題比較 vector RAG、GraphRAG 和 ontology 引導的 knowledge graph，並測試哪些類型的問題需要 graph。
 - **CryptoCurrencyDataAPI**（[repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)）：即時與歷史加密貨幣 K 線圖。
 - **Prompt_for_portfolio**（[repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/?lang=zh-TW)）：風險問卷，附資產配置範例（數值為示意，不是投資建議）。
