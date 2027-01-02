@@ -6,9 +6,9 @@
 
 我同時進行多個專案，每個專案又可能有好幾個 AI agent session，注意力一直被切碎。現在我用 [Orca](https://github.com/stablyai/orca) 讓每個專案有一個 PM bot：我只跟 PM 溝通，由 PM 派工、管理 session、彙整結果。代價是 LLM 呼叫次數和 token 使用量會增加。
 
-[![影片縮圖：Orca 多專案 Agent 管理，一個專案一位 PM Bot](https://i.ytimg.com/vi/4xWEkGJYmog/maxresdefault.jpg)](https://youtu.be/4xWEkGJYmog)
+[![影片縮圖（中英對照）：架構圖最上方是「我」，下面是專案 A、B、C 各一位 PM bot，每位 PM bot 下面有兩個 Agent 視窗；標題是「我的做法：一個專案，一位 PM bot」](https://i.ytimg.com/vi/VuwCp-BazBs/maxresdefault.jpg)](https://youtu.be/VuwCp-BazBs)
 
-*[到 YouTube 觀看示範影片](https://youtu.be/4xWEkGJYmog)*
+*[到 YouTube 觀看示範影片](https://youtu.be/VuwCp-BazBs)*
 
 ## 遇到的問題
 
@@ -41,7 +41,7 @@ Worker 遇到阻塞時會回報 PM，PM 彙整後請我決策，再把決策傳�
 
 ## 用 Orca 做的專案
 
-- **Multi-RAG Lab**（[repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)）：用上傳的文件並排比較文字、圖片和混合 RAG。
+- **Page-Image RAG Lab**（[repo](https://github.com/MinKuanIsHere/page-image-rag-lab) · [demo](https://minkuanishere.github.io/page-image-rag-lab/)）：用上傳的文件並排比較文字、圖片和混合 RAG。
 - **Ontology RAG Lab**（[repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)）：用新聞問題比較 vector RAG、GraphRAG 和 ontology 引導的 knowledge graph，並測試哪些類型的問題需要 graph。
 - **CryptoCurrencyDataAPI**（[repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)）：即時與歷史加密貨幣 K 線圖。
 - **Prompt_for_portfolio**（[repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/?lang=zh-TW)）：風險問卷，附資產配置範例（數值為示意，不是投資建議）。

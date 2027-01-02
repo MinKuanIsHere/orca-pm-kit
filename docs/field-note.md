@@ -6,9 +6,9 @@ Min-Kuan Chen · 2026-12-24, revised 2026-12-27
 
 I work on several projects at once, each of which may have several AI agent sessions, and my attention kept getting split. I now use [Orca](https://github.com/stablyai/orca) to give each project one PM bot. I talk only to the PM, and the PM assigns work, manages the sessions and brings the results together. The cost is more LLM calls and more tokens.
 
-[![Video thumbnail, in Traditional Chinese: managing agents across projects with Orca, one PM bot per project](https://i.ytimg.com/vi/4xWEkGJYmog/maxresdefault.jpg)](https://youtu.be/4xWEkGJYmog)
+[![Video thumbnail, in Traditional Chinese and English: a diagram with "Me" at the top, three PM bots for projects A, B and C below, and two agent windows under each bot. Caption: "My setup: one project, one PM bot."](https://i.ytimg.com/vi/VuwCp-BazBs/maxresdefault.jpg)](https://youtu.be/VuwCp-BazBs)
 
-*[Watch the demo video on YouTube](https://youtu.be/4xWEkGJYmog)*
+*[Watch the demo video on YouTube](https://youtu.be/VuwCp-BazBs)*
 
 ## The problem
 
@@ -41,7 +41,7 @@ To set up a PM like this, install the [setup skill](../README.md#install) and sa
 
 ## Projects built with Orca
 
-- **Multi-RAG Lab** ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents.
+- **Page-Image RAG Lab** ([repo](https://github.com/MinKuanIsHere/page-image-rag-lab) · [demo](https://minkuanishere.github.io/page-image-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents.
 - **Ontology RAG Lab** ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
 - **CryptoCurrencyDataAPI** ([repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)): live and historical crypto candlestick charts.
 - **Prompt_for_portfolio** ([repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/)): risk questionnaire with an example asset allocation (illustrative, not investment advice).
