@@ -11,7 +11,7 @@ Two illustrated pages, in English and Traditional Chinese:
 
 They also come with the install: ask a bot "how does this PM kit work?" and it gives you the local files.
 
-Background: my [field note](docs/field-note.md) on why I use one PM per project, what it costs, and the projects I built with Orca.
+Background: my [field note](docs/field-note.md) on why I use one PM per project, what it costs, and the projects I built with Orca. [Demo video](https://youtu.be/VuwCp-BazBs).
 
 ## Who does what
 

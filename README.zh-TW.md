@@ -11,7 +11,7 @@
 
 它們也會隨 skill 一起安裝。問 bot「這套怎麼用？」，它會給你本機檔案的位置。
 
-背景說明：我的[使用筆記](docs/field-note.zh-TW.md)，談為什麼一個專案用一個 PM、代價是什麼，以及我用 Orca 做的專案。
+背景說明：我的[使用筆記](docs/field-note.zh-TW.md)，談為什麼一個專案用一個 PM、代價是什麼，以及我用 Orca 做的專案。[示範影片](https://youtu.be/VuwCp-BazBs)。
 
 ## 誰做什麼
 
